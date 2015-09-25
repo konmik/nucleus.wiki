@@ -1,5 +1,5 @@
 
-A couple of utility classes:
+### A couple of utility classes
 
 ```java
 public class RxPager {
@@ -42,7 +42,7 @@ public class PageBundle<T> {
 }
 ```
 
-The paging itself:
+### The paging itself
 
 ```java
 class PagingPresenter extends RxPresenter<View> {
