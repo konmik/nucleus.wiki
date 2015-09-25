@@ -78,3 +78,40 @@ public class View extends AnyNucleusView<PagingPresenter> {
     }
 }
 ```
+
+### How to send page requests from `RecyclerView` easily
+
+An utility class:
+
+```java
+public class OnScrollPaging extends RecyclerView.OnScrollListener {
+
+    private LinearLayoutManager layoutManager;
+    private RecyclerView.Adapter adapter;
+    private Action0 requestNext;
+
+    public OnScrollPaging(LinearLayoutManager layoutManager, RecyclerView.Adapter adapter, Action0 requestNext) {
+        this.layoutManager = layoutManager;
+        this.adapter = adapter;
+        this.requestNext = requestNext;
+    }
+
+    @Override
+    public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
+        int visibleItemCount = recyclerView.getChildCount();
+        int loadedItemCount = adapter.getItemCount();
+        int firstVisibleItem = layoutManager.findFirstVisibleItemPosition();
+
+        if (loadedItemCount - firstVisibleItem - visibleItemCount < 3) {
+            requestNext.call();
+        }
+    }
+}
+```
+
+It's usage:
+
+```java
+        recyclerView.addOnScrollListener(new OnScrollPaging(layoutManager, adapter,
+            () -> getPresenter().requestNext(adapter.getItemCount())));
+```
