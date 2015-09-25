@@ -55,7 +55,7 @@ class PagingPresenter extends RxPresenter<View> {
     public void onCreate(Bundle savedState) {
         super.onCreate(savedState);
 
-        restartableReplay(REQUEST_ID,
+        restartableReplay(1,
             () -> pager.pages().<PageBundle<List<Item>>>concatMap(
                     page -> request.get()
                         .map(it -> new PageBundle<>(page, it))
