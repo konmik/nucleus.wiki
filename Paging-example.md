@@ -57,7 +57,7 @@ class PagingPresenter extends RxPresenter<View> {
 
         restartableReplay(1,
             () -> pager.pages().<PageBundle<List<Item>>>concatMap(
-                    page -> request.get()
+                    page -> request.get(page)
                         .map(it -> new PageBundle<>(page, it))
                         .observeOn(mainThread())),
             View::onAddItems,
